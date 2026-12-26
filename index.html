@@ -109,6 +109,15 @@ header::before{animation:draw-frame 2.4s ease-in-out .2s backwards}
 @keyframes shine{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-50% 0}}
 @keyframes draw-frame{0%{background-size:0 1px,1px 0,0 1px,1px 0}25%{background-size:100% 1px,1px 0,0 1px,1px 0}50%{background-size:100% 1px,1px 100%,0 1px,1px 0}75%{background-size:100% 1px,1px 100%,100% 1px,1px 0}100%{background-size:100% 1px,1px 100%,100% 1px,1px 100%}}
 @keyframes float{15%{opacity:.8}80%{opacity:.3}to{translate:12px -260px;opacity:0}}
+/* large screens: photo on one side, details on the other */
+@media (min-width:900px){
+.bg{left:0;width:45vw;height:100vh;translate:none;transform:none;filter:none;animation:none;-webkit-mask:none;mask:none;object-position:50% 20%}
+body::before{background:linear-gradient(90deg,#0000 36vw,#141210 45vw)}
+main{--w:min(540px,55vw - 40px);max-width:var(--w);width:var(--w);margin:0 0 0 calc(45vw + (55vw - var(--w)) / 2);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:24px}
+header{min-height:0;padding:56px 20px 96px}
+header h1{width:340px}
+header p{font-size:17px;left:-16px;margin-top:-18px}
+}
 </style>
 </head>
 <body>
